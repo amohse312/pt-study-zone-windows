@@ -1,0 +1,28 @@
+appId: com.ptstudyzone.desktop
+productName: PT Study Zone
+copyright: PT Ahmed Mohsen
+directories:
+  output: dist
+  buildResources: build
+files:
+  - src/**/*
+  - package.json
+win:
+  icon: build/icon.ico
+  target:
+    - target: portable
+      arch: [x64]
+    - target: nsis
+      arch: [x64]
+portable:
+  artifactName: PT-Study-Zone-${version}-portable.exe
+  requestExecutionLevel: user
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: PT Study Zone
+  artifactName: PT-Study-Zone-${version}-setup.exe
+publish: null
