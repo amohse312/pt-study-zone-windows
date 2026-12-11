@@ -1,0 +1,44 @@
+name: Build Windows (Tauri)
+
+on:
+  push:
+    paths:
+      - 'tauri/**'
+      - '.github/workflows/build-tauri.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: tauri
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: tauri/src-tauri
+
+      - name: Install CLI
+        run: npm install
+
+      - name: Build installer
+        run: npx tauri build
+
+      - name: List output
+        shell: pwsh
+        working-directory: tauri
+        run: Get-ChildItem -Recurse src-tauri/target/release/bundle/nsis | Format-Table Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptsz-tauri
+          path: tauri/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
