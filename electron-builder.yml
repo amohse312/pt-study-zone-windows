@@ -6,6 +6,7 @@ directories:
   buildResources: build
 files:
   - src/**/*
+  - build/icon.ico
   - package.json
 win:
   icon: build/icon.ico
